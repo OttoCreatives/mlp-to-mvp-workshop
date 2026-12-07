@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>After the workshop · How to make your product feel different</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Archivo:wght@500;600&family=Archivo+Narrow:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light;
+  --bg:#FFFFFF; --surface:#F7F7F7; --surface-2:#EEEEEC; --ink:#1A1A1A; --body:#3A3A37; --muted:#6B6B68; --line:#E6E6E3;
+  --blue:#A0D5F7; --blue-ink:#1A5A85; --blue-soft:#E8F4FD; --focus:#1A1A1A;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#161616; --surface:#202020; --surface-2:#2A2A28; --ink:#F2F2F0; --body:#D2D2CE; --muted:#A3A39F; --line:#30302E;
+    --blue:#A0D5F7; --blue-ink:#A0D5F7; --blue-soft:#1C2A34; --focus:#F2F2F0;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#161616; --surface:#202020; --surface-2:#2A2A28; --ink:#F2F2F0; --body:#D2D2CE; --muted:#A3A39F; --line:#30302E;
+  --blue:#A0D5F7; --blue-ink:#A0D5F7; --blue-soft:#1C2A34; --focus:#F2F2F0;
+}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px);scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--body);font-family:'Source Sans 3',system-ui,-apple-system,sans-serif;font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+h1,h2,h3,h4{color:var(--ink);text-wrap:balance;margin:0}
+h1,h2{font-family:'Roc Grotesk','Archivo Narrow',Archivo,sans-serif;font-weight:700;letter-spacing:-0.005em}
+h3,h4{font-family:'Roc Grotesk',Archivo,sans-serif;font-weight:600;letter-spacing:-0.01em}
+p{margin:0}
+a{color:var(--ink)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;flex-wrap:wrap}
+.bar .logo{height:22px;width:auto;display:block}
+nav{display:flex;gap:2px;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--body);font-size:15px;font-weight:600;padding:8px 12px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+nav a:hover{background:var(--surface)}
+
+.hero{padding:72px 0 56px}
+.eyebrow{display:inline-block;background:var(--blue);color:#1A1A1A;font-size:14px;font-weight:600;padding:4px 12px;border-radius:999px;margin-bottom:20px}
+.hero h1{font-size:clamp(44px,7vw,84px);line-height:.98;max-width:13ch}
+.hero .lead{font-size:22px;line-height:1.45;max-width:58ch;margin-top:24px}
+.outs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:40px;list-style:none;padding:0}
+.outs li{background:var(--surface);border-radius:18px;padding:18px 20px;color:var(--ink);font-weight:600;line-height:1.35}
+.outs li span{display:block;font-weight:400;color:var(--muted);font-size:15px;margin-top:4px}
+
+section.block{padding:64px 0;border-top:1px solid var(--line)}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:32px}
+.shead h2{font-size:clamp(34px,4.5vw,52px);line-height:1}
+.shead p{max-width:46ch;color:var(--muted)}
+
+.ideas{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.idea{background:var(--surface);border-radius:24px;padding:28px 28px 30px;display:flex;flex-direction:column;gap:10px}
+.idea .num{font-family:'Archivo Narrow',sans-serif;font-weight:700;font-size:15px;color:var(--muted)}
+.idea h3{font-size:24px;line-height:1.15}
+.idea p:last-child{color:var(--body)}
+
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.steps li{background:var(--surface);border-radius:24px;padding:26px 24px 28px;display:flex;flex-direction:column;gap:10px}
+.steps .sn{font-family:'Archivo Narrow',sans-serif;font-weight:700;font-size:15px;color:var(--muted)}
+.steps h3{font-size:22px;margin-bottom:6px}
+.steps p{font-size:16px}
+
+.tool{background:var(--surface);border-radius:28px;padding:32px;margin-bottom:20px}
+.tool > h3{font-size:30px;font-family:'Roc Grotesk','Archivo Narrow',sans-serif;font-weight:700}
+.tool > .intro{margin:8px 0 24px;max-width:64ch}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--blue-ink);background:var(--blue-soft);padding:3px 10px;border-radius:999px;margin-bottom:12px}
+.kv{display:grid;grid-template-columns:200px 1fr;gap:12px 24px;margin-bottom:24px}
+.kv dt{font-weight:600;color:var(--ink)}
+.kv dd{margin:0}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:16px;background:var(--bg)}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid var(--line)}
+thead th{font-weight:600;color:var(--ink);font-size:14px}
+thead th span{display:block;color:var(--muted);font-weight:400}
+tbody th{font-weight:600;color:var(--ink);white-space:nowrap}
+tr:last-child th,tr:last-child td{border-bottom:0}
+.journey table{min-width:880px}
+.moment{margin-top:16px;padding:18px 20px;border-radius:16px;background:var(--blue-soft);color:var(--ink)}
+.moment b{font-weight:600}
+
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.pcard{position:relative;background:var(--bg);border-radius:22px;padding:26px;min-height:340px;border:1px solid var(--line)}
+.pcard .face{display:flex;flex-direction:column;gap:10px}
+.pcard .face[hidden]{display:none}
+.pcard .side{font-size:13px;font-weight:600;color:#1A1A1A;background:var(--blue);align-self:flex-start;padding:2px 10px;border-radius:999px}
+.pcard h4{font-family:'Roc Grotesk','Archivo Narrow',sans-serif;font-weight:700;font-size:34px;line-height:1.02;padding-right:80px}
+.pcard .desc{font-size:16px}
+.pcard .seen{font-size:15px;background:var(--surface);border-radius:14px;padding:12px 14px}
+.pcard .seen span{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:2px}
+.pcard .when{font-size:15px}
+.pcard .when b{color:var(--ink);font-weight:600}
+.flip{position:absolute;top:20px;right:20px;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px 'Source Sans 3',sans-serif;cursor:pointer}
+.flip:hover{background:var(--surface)}
+.flip svg{width:16px;height:16px}
+
+.prompt{display:flex;gap:16px;align-items:flex-start;background:var(--ink);color:var(--bg);border-radius:20px;padding:24px}
+.prompt p{flex:1;font-family:'Archivo',sans-serif;font-weight:500;font-size:20px;line-height:1.4}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;border:0;background:var(--blue);color:#1A1A1A;font:600 15px 'Source Sans 3',sans-serif;cursor:pointer;text-decoration:none;flex:none}
+.btn.ghost{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.dl{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.soon{font-size:14px;color:var(--muted)}
+
+.slides{background:var(--surface);border-radius:28px;padding:48px 32px;text-align:center;color:var(--muted)}
+.slides h3{font-size:26px;margin-bottom:8px}
+
+.sources{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 40px}
+.sgroup h3{font-size:20px;margin-bottom:10px}
+.sgroup ul{list-style:none;margin:0;padding:0}
+.sgroup li{border-bottom:1px solid var(--line)}
+.sgroup a,.sgroup .nolink{display:flex;align-items:center;gap:12px;padding:12px 0;text-decoration:none;color:var(--ink);min-height:44px}
+.sgroup a:hover .st{text-decoration:underline;text-underline-offset:3px}
+.sgroup .st{font-weight:600;flex:1}
+.sgroup .sw{display:block;font-weight:400;font-size:15px;color:var(--muted)}
+.sgroup a .st{display:block}
+.sgroup a svg{width:16px;height:16px;flex:none;color:var(--muted)}
+.sgroup a > .sw{flex:none;max-width:45%;text-align:right}
+
+.feedback{background:var(--blue-soft);border-radius:28px;padding:40px}
+.feedback h2{font-size:clamp(32px,4vw,46px);margin-bottom:12px}
+.feedback ol{margin:20px 0 28px;padding-left:22px;color:var(--ink);font-weight:600}
+.feedback li{margin:6px 0}
+
+footer{padding:48px 0 64px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:15px}
+footer .logo{height:26px;width:auto;display:block}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+
+@media (max-width:860px){
+  .outs{grid-template-columns:repeat(2,1fr)}
+  .ideas,.cards,.sources{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .kv{grid-template-columns:1fr;gap:4px}
+  .kv dd{margin-bottom:12px}
+  .prompt{flex-direction:column}
+}
+@media (max-width:520px){ .outs,.steps{grid-template-columns:1fr} .tool{padding:22px} .feedback{padding:28px} nav a{padding:8px 10px} }
+.tcards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.tcard{background:var(--surface);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.tcard h3{font-size:26px;line-height:1.1}
+.tcard p{margin-bottom:10px}
+.tcard .btn{margin-top:auto}
+.modal{border:0;border-radius:28px;padding:0;width:min(1040px,94vw);max-width:none;max-height:90vh;background:var(--bg);color:var(--body);overflow:auto}
+.modal::backdrop{background:rgba(0,0,0,0.5)}
+.mhead{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 28px;background:var(--bg);border-bottom:1px solid var(--line)}
+.mhead h3{font-family:'Roc Grotesk','Archivo Narrow',sans-serif;font-weight:700;font-size:30px}
+.close{width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:24px;line-height:1;cursor:pointer;flex:none}
+.close:hover{background:var(--surface)}
+.modal .mbody{border-radius:0;margin:0;background:var(--bg);padding:24px 28px 32px}
+.modal .mbody .pcard{background:var(--bg)}
+.modal.journey,.modal .journey{}
+@media (max-width:860px){.tcards{grid-template-columns:1fr}.mhead{padding:16px 20px}.modal .mbody{padding:20px}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a href="#top" aria-label="Back to the top"><svg class="logo" role="img" aria-label="Otto" width="1000" height="404" viewBox="0 0 1000 404" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_1263_83)">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M1000 258.177C1000 338.255 935.084 403.171 855.006 403.171C774.929 403.171 710.013 338.255 710.013 258.177C710.013 236.832 714.625 216.564 722.908 198.315H639.787C627.437 198.315 617.425 208.327 617.425 220.676V293.939C617.425 306.289 627.437 316.301 639.787 316.301H693.832V399.625H620.881C601.634 399.625 577.392 391.036 557.948 375.259C538.332 359.342 522.944 335.546 522.944 304.898V230.563C522.944 217.812 530.048 206.166 541.287 200.305C542.033 199.916 542.522 199.156 542.522 198.315H445.164C432.814 198.315 422.802 208.327 422.802 220.676V293.939C422.802 306.289 432.814 316.301 445.164 316.301H494.462V399.625H426.258C407.011 399.625 382.769 391.036 363.325 375.259C343.709 359.342 328.321 335.546 328.321 304.898V230.563C328.321 217.812 335.425 206.166 346.664 200.305C347.41 199.916 347.899 199.156 347.899 198.315H277.101C285.378 216.558 289.987 236.82 289.987 258.158C289.987 338.235 225.072 403.151 144.994 403.151C64.9159 403.151 0 338.235 0 258.158C0 178.08 64.9159 113.164 144.994 113.164C200.848 113.164 249.326 144.746 273.544 191.027V116.033H282.186C324.391 116.033 359.039 63.5976 359.039 7.45374V0H445.698C448.832 29.3024 452.58 69.6844 432.667 93.9301C422.273 106.586 407.806 113.904 391.914 114.656V116.033H479.328C521.516 116.008 551.18 63.5838 551.18 7.45374V0H637.84C640.974 29.3024 644.721 69.6844 624.809 93.9301C614.415 106.586 599.948 113.904 584.056 114.656V116.033H724.082L724.917 194.074C748.578 146.148 797.942 113.183 855.006 113.183C935.084 113.183 1000 178.099 1000 258.177ZM794.988 257.56C794.988 290.702 821.855 317.569 854.998 317.569C888.14 317.569 915.007 290.702 915.007 257.56C915.007 224.417 888.14 197.55 854.998 197.55C821.855 197.55 794.988 224.417 794.988 257.56ZM84.9756 257.54C84.9756 290.683 111.843 317.55 144.985 317.55C178.128 317.55 204.995 290.683 204.995 257.54C204.995 224.398 178.128 197.53 144.985 197.53C111.843 197.53 84.9756 224.398 84.9756 257.54Z" fill="#A0D5F7"/>
+</g>
+<defs>
+<clipPath id="clip0_1263_83">
+<rect width="1000" height="403.17" fill="white"/>
+</clipPath>
+</defs>
+</svg></a>
+    <nav aria-label="Sections">
+      <a href="#learnings">Learnings</a>
+      <a href="#method">Method</a>
+      <a href="#tools">Tools</a>
+      <a href="#slides">Slides</a>
+      <a href="#sources">Go further</a>
+      <a href="#feedback">Feedback</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap">
+  <section class="hero">
+    <h1>How to make your product feel different</h1>
+    <p class="lead">Thanks for spending the afternoon with us. Here’s everything from the workshop in one place: the ideas, the tools you used, and good sources to go further.</p>
+    <ul class="outs">
+      <li>A Product Personality Sheet<span>Who your product is for, what it promises, how it behaves</span></li>
+      <li>A deck of design principles<span>Ten double-faced cards for deliberate choices</span></li>
+      <li>An improved product moment<span>One real moment, reworked</span></li>
+      <li>A method to repeat<span>Four steps you can run with your team</span></li>
+    </ul>
+  </section>
+
+  <section class="block" id="learnings">
+    <div class="shead"><h2>Learnings</h2><p>The ideas behind the afternoon, in short. Come back to them when you need to explain why.</p></div>
+    <div class="ideas"><article class="idea"><p class="num">01</p><h3>Why products feel the same</h3><p>AI makes building fast, but it amplifies what already existed: trends, defaults and average design. Most products are built with the same models, the same components and the same prompts, so they end up with the same structures, the same tone and the same screens. And the more of it gets published, the more the next models learn it.</p></article><article class="idea"><p class="num">02</p><h3>The promise starts before the product</h3><p>A LinkedIn post catches attention, a targeted message gets more specific, the website makes a promise, and “Open demo” is the first touch of the product. Each touchpoint builds an expectation. The product is where it’s kept, or lost.</p></article><article class="idea"><p class="num">03</p><h3>From MVP to MLP</h3><p>A Minimum Viable Product is the smallest version that can deliver or test the core value. A Minimum Lovable Product is the smallest version that delivers that value in an experience people connect with. Not more features, not decoration: thoughtful choices about how the product guides, speaks and supports.</p></article><article class="idea"><p class="num">04</p><h3>The brand–product gap</h3><p>The gap isn’t always in functionality. It sits between what people were led to expect and what the product makes them experience: the words on a screen, the choices they get, the feedback, whether they feel guided or left alone.</p></article><article class="idea"><p class="num">05</p><h3>Personality shows in behaviour</h3><p>Product personality isn’t a logo, a colour or adjectives in a brand guide. It’s the character that comes through in the product’s decisions. “Supportive” becomes: it explains unfamiliar terms, shows what to do next, helps you recover when something goes wrong.</p></article><article class="idea"><p class="num">06</p><h3>Same intention, different jobs</h3><p>A LinkedIn post and a product interface don’t need to look or sound identical. They have different jobs. They need to come from the same intention. No formal brand yet? Start from the promise your product makes.</p></article><article class="idea"><p class="num">07</p><h3>A principle is a choice</h3><p>A trait (“clear”, “supportive”) is an intention. A principle is guidance that helps you choose between two designs. The principles that make you different have a valid opposite: “Show only what matters now” and “Show everything at a glance” can both be right. Make everything important, and you avoid choosing.</p></article><article class="idea"><p class="num">08</p><h3>Look across the journey</h3><p>A user journey is the steps a person goes through to reach a goal, with what happens around them: what they’re doing, expecting, needing, and where they hesitate. One user, one goal, a useful slice. It stops you fixing one screen when the real issue sits earlier or later.</p></article></div>
+  </section>
+
+  <section class="block" id="method">
+    <div class="shead"><h2>Repeat it with your team</h2><p>The same four steps work on any feature, any time you start something new.</p></div>
+    <ol class="steps"><li><span class="sn">1</span><div><h3>Define the personality</h3><p>Fill in the Product Personality Sheet: user and context, promise, up to three traits with what each looks like in the product and what’s out of character.</p></div></li><li><span class="sn">2</span><div><h3>Find the moment</h3><p>Map one user’s journey in 3 to 5 steps. Pick the moment that matters most, and write the user’s need in one sentence.</p></div></li><li><span class="sn">3</span><div><h3>Choose your principles</h3><p>Pick 2 or 3 principle cards and a side on each. Test them on a real decision in that moment.</p></div></li><li><span class="sn">4</span><div><h3>Improve the moment</h3><p>Redesign it on paper, in Figma or with AI. Keep asking: what does this user need here, and how does this make the promise feel real?</p></div></li></ol>
+  </section>
+
+  <section class="block" id="tools">
+    <div class="shead"><h2>Tools</h2><p>Everything you used during the workshop, with the Slack examples we showed. The examples are our reading of what anyone can observe in Slack, not Slack’s official guidelines.</p></div>
+    <div class="tcards"><article class="tcard"><span class="tag">Tool 1</span><h3>Product Personality Sheet</h3><p>Define who your product is for, what it promises and how its personality shows up.</p><button class="btn" type="button" data-open="dlg-sheet">Open the sheet</button></article><article class="tcard"><span class="tag">Tool 2</span><h3>Journey map</h3><p>Follow one user through 3 to 5 steps and find the moment that matters most.</p><button class="btn" type="button" data-open="dlg-journey">Open the map</button></article><article class="tcard"><span class="tag">Tool 3</span><h3>Principle cards</h3><p>Ten double-faced cards to make deliberate design choices.</p><button class="btn" type="button" data-open="dlg-cards">Open the cards</button></article><article class="tcard"><span class="tag">Tool 4</span><h3>Prompt for your AI tools</h3><p>Turn your paper sheet into context your AI tools can use.</p><button class="btn" type="button" data-open="dlg-prompt">Open the prompt</button></article></div>
+  </section>
+
+  <section class="block" id="slides">
+    <div class="shead"><h2>Slides</h2></div>
+    <div class="slides"><h3>The slides are on their way</h3><p>We’ll add the full deck here shortly.</p></div>
+  </section>
+
+  <section class="block" id="sources">
+    <div class="shead"><h2>Go further</h2><p>Articles, principle collections, research and a talk we like. Open them when you want to go deeper on one idea.</p></div>
+    <div class="sources"><div class="sgroup"><h3>Principles to borrow</h3><ul><li><a href="https://www.vitsoe.com/gb/about/good-design" target="_blank" rel="noopener"><span class="st">Ten principles for good design</span><span class="sw">Dieter Rams, via Vitsœ</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a></li><li><a href="https://www.nngroup.com/articles/ten-usability-heuristics/" target="_blank" rel="noopener"><span class="st">10 Usability Heuristics</span><span class="sw">Nielsen Norman Group</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a></li><li><a href="https://principles.design" target="_blank" rel="noopener"><span class="st">Design principles collection</span><span class="sw">principles.design: hundreds of real teams’ principles</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a></li><li><a href="https://lawsofux.com" target="_blank" rel="noopener"><span class="st">Laws of UX</span><span class="sw">Jon Yablonski: psychology behind interfaces</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a></li></ul></div><div class="sgroup"><h3>Voice, tone and personality</h3><ul><li><a href="https://www.nngroup.com/articles/tone-of-voice-dimensions/" target="_blank" rel="noopener"><span class="st">The Four Dimensions of Tone of Voice</span><span class="sw">Nielsen Norman Group</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a></li><li><a href="https://styleguide.mailchimp.com" target="_blank" rel="noopener"><span class="st">Mailchimp Content Style Guide</span><span class="sw">A classic of voice and tone</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a></li><li><div class="nolink"><span class="st">Designing for Emotion</span><span class="sw">Aarron Walter, A Book Apart (book)</span></div></li></ul></div><div class="sgroup"><h3>Emotion, memory and first impressions</h3><ul><li><a href="https://www.ted.com/talks/don_norman_3_ways_good_design_makes_you_happy" target="_blank" rel="noopener"><span class="st">3 ways good design makes you happy</span><span class="sw">Don Norman, TED talk</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a></li><li><a href="https://doi.org/10.1111/j.1467-9280.1993.tb00589.x" target="_blank" rel="noopener"><span class="st">When More Pain Is Preferred to Less</span><span class="sw">Kahneman et al., the peak-end study</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a></li><li><a href="https://doi.org/10.1080/01449290500330448" target="_blank" rel="noopener"><span class="st">You have 50 milliseconds to make a good first impression</span><span class="sw">Lindgaard et al.</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a></li><li><a href="https://doi.org/10.1287/mnsc.1110.1376" target="_blank" rel="noopener"><span class="st">The Labor Illusion</span><span class="sw">Buell &amp; Norton: why showing the work builds trust</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a></li></ul></div><div class="sgroup"><h3>Designing with and for AI</h3><ul><li><a href="https://pair.withgoogle.com/guidebook" target="_blank" rel="noopener"><span class="st">People + AI Guidebook</span><span class="sw">Google PAIR</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/38996021/" target="_blank" rel="noopener"><span class="st">Generative AI enhances individual creativity but reduces collective diversity</span><span class="sw">Doshi &amp; Hauser, Science Advances</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a></li><li><a href="https://uxdesign.cc/ai-design-isnt-ugly-it-s-fluent-and-that-s-the-problem-131b2f4eb78c" target="_blank" rel="noopener"><span class="st">AI design isn’t ugly, it’s fluent. And that’s the problem</span><span class="sw">UX Collective</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a></li><li><a href="https://www.creativebloq.com/ai/everything-looks-the-same-now-what" target="_blank" rel="noopener"><span class="st">Everything looks the same. Now what?</span><span class="sw">Creative Bloq</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a></li></ul></div><div class="sgroup"><h3>Case studies and honesty</h3><ul><li><a href="https://growth.design" target="_blank" rel="noopener"><span class="st">Growth.Design case studies</span><span class="sw">Comic-style product teardowns</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a></li><li><a href="https://www.deceptive.design" target="_blank" rel="noopener"><span class="st">Deceptive Patterns</span><span class="sw">Harry Brignull: what not to do</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a></li><li><a href="https://calmtech.com" target="_blank" rel="noopener"><span class="st">Calm Technology</span><span class="sw">Amber Case: technology that respects attention</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a></li><li><a href="https://www.nngroup.com/articles/empty-state-interface-design/" target="_blank" rel="noopener"><span class="st">Empty states in complex applications</span><span class="sw">Nielsen Norman Group</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg></a></li></ul></div></div>
+  </section>
+
+  <section class="block" id="feedback">
+    <div class="feedback">
+      <h2>How was it for you?</h2>
+      <p>Three short questions. Honest answers help us make the next one better.</p>
+      <ol>
+        <li>What will you try first in your product?</li>
+        <li>What was the most useful part of the afternoon?</li>
+        <li>What was missing, or could be better?</li>
+      </ol>
+      <a class="btn" id="mailFeedback" href="mailto:?subject=Workshop%20feedback&amp;body=1.%20What%20will%20you%20try%20first%20in%20your%20product%3F%0A%0A2.%20What%20was%20the%20most%20useful%20part%20of%20the%20afternoon%3F%0A%0A3.%20What%20was%20missing%2C%20or%20could%20be%20better%3F%0A">Send us your answers</a>
+    </div>
+  </section>
+</div>
+</main>
+<dialog class="modal" id="dlg-sheet" aria-labelledby="dlg-sheet-t"><div class="mhead"><h3 id="dlg-sheet-t">Product Personality Sheet</h3><button class="close" type="button" aria-label="Close">×</button></div><div class="tool mbody">
+      <p class="intro">Three blocks: who the product is for and their situation, the promise, and up to three traits. For each trait, write what it looks like in the product and what would be out of character. Make it observable: “clear” is a start, “the next step is always visible” is usable.</p>
+      <dl class="kv">
+        <dt>Example · User and context</dt><dd>Teams who talk and share work all day long, from small startups to large companies. They juggle many conversations at once and get interrupted often.</dd>
+        <dt>Example · Promise</dt><dd>“Make work life simpler, more pleasant and more productive.” (Slack’s stated mission)</dd>
+      </dl>
+      <div class="scroll"><table><thead><tr><th scope="col">Trait</th><th scope="col">In the product, it…</th><th scope="col">Out of character</th></tr></thead><tbody><tr><th scope="row">Warm</th><td>Greets you with small, friendly loading messages. Slackbot explains things in plain words when you’re new.</td><td>Cheesy jokes when a message fails to send, or when someone is clearly under pressure.</td></tr><tr><th scope="row">Clear</th><td>Shows who’s typing, where your unread messages start, and tells you when you’re all caught up.</td><td>Dense jargon in settings, or making you hunt for what’s new.</td></tr><tr><th scope="row">Out of the way</th><td>Personality lives in the details, never between you and a channel. A quick emoji reaction can replace a full reply.</td><td>Pop-ups or celebrations that interrupt someone mid-conversation.</td></tr></tbody></table></div>
+      <div class="dl"><a class="btn ghost" aria-disabled="true">Blank sheet (PDF)</a><span class="soon">PDF coming soon</span></div>
+    </div></dialog><dialog class="modal" id="dlg-journey" aria-labelledby="dlg-journey-t"><div class="mhead"><h3 id="dlg-journey-t">Journey map</h3><button class="close" type="button" aria-label="Close">×</button></div><div class="tool journey mbody">
+      <p class="intro">One user, one goal, 3 to 5 steps. For each step: what they’re doing, thinking or expecting, what they need, and where they feel friction. Then choose one moment and write the user’s need in one sentence. Keep it light, not a poster.</p>
+      <dl class="kv">
+        <dt>Example · User</dt><dd>A new team member, on their first day</dd>
+        <dt>Example · Goal</dt><dd>Get up to speed and ask a first question</dd>
+      </dl>
+      <div class="scroll"><table><thead><tr><th scope="col"></th><th scope="col"><span>Step 1</span>Joins the workspace</th><th scope="col"><span>Step 2</span>First look around</th><th scope="col"><span>Step 3</span>Catches up</th><th scope="col"><span>Step 4</span>Finds the right place</th><th scope="col"><span>Step 5</span>Sends a first message</th></tr></thead><tbody><tr><th scope="row">Doing</th><td>Clicks the invite link in their email and creates an account.</td><td>Lands on an empty-looking workspace with a sidebar full of channels.</td><td>Opens a few channels and scrolls back through recent messages.</td><td>Looks for the channel or person for their first question.</td><td>Writes a short hello or question, then waits for an answer.</td></tr><tr><th scope="row">Thinking and expecting</th><td>“Is this the right workspace? What should I do first?”</td><td>“Which of these channels are for me?”</td><td>“Do I need to read all of this? What did I miss?”</td><td>“Is this the right channel, or will I bother everyone?”</td><td>“Did people see it? Was that the right tone?”</td></tr><tr><th scope="row">Needs</th><td>A clear first step and a sense of where they are.</td><td>To know which channels matter for their role.</td><td>A quick way to see what’s important, not everything.</td><td>Confidence about where to ask, and how.</td><td>A sign that the message landed: a reply, a reaction.</td></tr><tr><th scope="row">Friction</th><td>Many setup steps before anything feels useful.</td><td>Too many channels, all looking equally important.</td><td>Long histories with no summary; easy to feel behind.</td><td>Fear of posting in the wrong place, in public.</td><td>Silence after posting feels awkward.</td></tr></tbody></table></div>
+      <p class="moment"><b>The moment to improve: step 3.</b> At this moment, the new member needs to know which channels and messages matter for them, without having to read everything.</p>
+      <div class="dl"><a class="btn ghost" aria-disabled="true">Blank map (PDF)</a><span class="soon">PDF coming soon</span></div>
+    </div></dialog><dialog class="modal" id="dlg-cards" aria-labelledby="dlg-cards-t"><div class="mhead"><h3 id="dlg-cards-t">Principle cards</h3><button class="close" type="button" aria-label="Close">×</button></div><div class="tool mbody">
+      <p class="intro">Ten double-faced cards. Both sides are good choices, for different products. Pick 2 or 3 cards, choose the side that fits your user and your personality, then test it on a real decision. Flip a card to see the other side.</p>
+      <div class="cards"><article class="pcard"><button class="flip" type="button" aria-label="Show the other side of card 1: Guide every step or Let them explore"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h12l-3-3M17 13H5l3 3"/></svg><span>Flip</span></button><div class="face" data-side="A"><p class="side">Side A</p><h4>Guide every step</h4><p class="desc">Lead users one step at a time, so they never wonder what to do next.</p><p class="seen"><span>Seen in</span>Typeform asks one question at a time.</p><p class="when"><b>Choose it if</b> your users are new, stressed or doing something rare, and your personality is supportive.</p><p class="when"><b>Users feel</b> safe and accompanied.</p></div><div class="face" data-side="B" hidden><p class="side">Side B</p><h4>Let them explore</h4><p class="desc">Open the space and let users find their own path.</p><p class="seen"><span>Seen in</span>Figma opens a new file on an empty canvas.</p><p class="when"><b>Choose it if</b> your users are curious or experienced, and your personality is open and confident.</p><p class="when"><b>Users feel</b> free and capable.</p></div></article><article class="pcard"><button class="flip" type="button" aria-label="Show the other side of card 2: Explain as you go or Stay out of the way"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h12l-3-3M17 13H5l3 3"/></svg><span>Flip</span></button><div class="face" data-side="A"><p class="side">Side A</p><h4>Explain as you go</h4><p class="desc">Add context where it’s needed: what this is, and why it matters.</p><p class="seen"><span>Seen in</span>Wise shows the fee and the exchange rate before you send money.</p><p class="when"><b>Choose it if</b> your field is complex or unfamiliar, and your personality is patient, like a good teacher.</p><p class="when"><b>Users feel</b> informed, never lost.</p></div><div class="face" data-side="B" hidden><p class="side">Side B</p><h4>Stay out of the way</h4><p class="desc">Say nothing that isn’t needed, and trust users to get it.</p><p class="seen"><span>Seen in</span>Google Search: one box, and nothing else.</p><p class="when"><b>Choose it if</b> your users know their job and are in a hurry, and your personality is discreet and efficient.</p><p class="when"><b>Users feel</b> respected and fast.</p></div></article><article class="pcard"><button class="flip" type="button" aria-label="Show the other side of card 3: Quiet by default or Expressive by default"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h12l-3-3M17 13H5l3 3"/></svg><span>Flip</span></button><div class="face" data-side="A"><p class="side">Side A</p><h4>Quiet by default</h4><p class="desc">A calm, neutral interface. Personality shows only in rare moments.</p><p class="seen"><span>Seen in</span>iA Writer: a blank page and your words.</p><p class="when"><b>Choose it if</b> the context is serious or stressful (money, health, work), and your personality is calm and reliable.</p><p class="when"><b>Users feel</b> calm and focused.</p></div><div class="face" data-side="B" hidden><p class="side">Side B</p><h4>Expressive by default</h4><p class="desc">Colour, motion and voice are present throughout.</p><p class="seen"><span>Seen in</span>Duolingo: characters, colour and sound everywhere.</p><p class="when"><b>Choose it if</b> the use is everyday or leisure and motivation matters, and your personality is bold and energetic.</p><p class="when"><b>Users feel</b> energised and entertained.</p></div></article><article class="pcard"><button class="flip" type="button" aria-label="Show the other side of card 4: Careful over fast or Fast over careful"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h12l-3-3M17 13H5l3 3"/></svg><span>Flip</span></button><div class="face" data-side="A"><p class="side">Side A</p><h4>Careful over fast</h4><p class="desc">Slow down important actions with a preview, a confirmation or a double-check.</p><p class="seen"><span>Seen in</span>GitHub asks you to type the repository’s name before deleting it.</p><p class="when"><b>Choose it if</b> mistakes are costly or can’t be undone, and your personality is responsible and protective.</p><p class="when"><b>Users feel</b> protected and in control.</p></div><div class="face" data-side="B" hidden><p class="side">Side B</p><h4>Fast over careful</h4><p class="desc">Remove every step you can, and make undo easy instead.</p><p class="seen"><span>Seen in</span>Gmail lets you undo a sent email instead of asking “Are you sure?”</p><p class="when"><b>Choose it if</b> actions are frequent and low-risk, and your personality is efficient and confident.</p><p class="when"><b>Users feel</b> quick and trusted.</p></div></article><article class="pcard"><button class="flip" type="button" aria-label="Show the other side of card 5: Show only what matters now or Show everything at a glance"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h12l-3-3M17 13H5l3 3"/></svg><span>Flip</span></button><div class="face" data-side="A"><p class="side">Side A</p><h4>Show only what matters now</h4><p class="desc">Reveal information when it’s needed, and hide the rest.</p><p class="seen"><span>Seen in</span>Google Maps shows the next turn, big, while you drive.</p><p class="when"><b>Choose it if</b> users do one thing at a time or are on the move, and your personality is focused and simple.</p><p class="when"><b>Users feel</b> focused, not overwhelmed.</p></div><div class="face" data-side="B" hidden><p class="side">Side B</p><h4>Show everything at a glance</h4><p class="desc">Put all key information on one screen, for a full overview.</p><p class="seen"><span>Seen in</span>The Bloomberg Terminal: dense screens built for experts.</p><p class="when"><b>Choose it if</b> your users are experts who monitor or compare a lot, and your personality is powerful and transparent.</p><p class="when"><b>Users feel</b> in command, fully informed.</p></div></article><article class="pcard"><button class="flip" type="button" aria-label="Show the other side of card 6: Do it for them or Keep them in control"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h12l-3-3M17 13H5l3 3"/></svg><span>Flip</span></button><div class="face" data-side="A"><p class="side">Side A</p><h4>Do it for them</h4><p class="desc">Automate and decide by default, so users just approve.</p><p class="seen"><span>Seen in</span>Google Photos makes albums and memories for you.</p><p class="when"><b>Choose it if</b> users want the result, not the process, and your personality is helpful and proactive.</p><p class="when"><b>Users feel</b> relieved and looked after.</p></div><div class="face" data-side="B" hidden><p class="side">Side B</p><h4>Keep them in control</h4><p class="desc">Suggest, but let users make every decision.</p><p class="seen"><span>Seen in</span>Lightroom: every edit is yours, and can be undone.</p><p class="when"><b>Choose it if</b> users are accountable for the outcome, and your personality is respectful and humble.</p><p class="when"><b>Users feel</b> empowered and responsible.</p></div></article><article class="pcard"><button class="flip" type="button" aria-label="Show the other side of card 7: Speak like an expert or Speak like a friend"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h12l-3-3M17 13H5l3 3"/></svg><span>Flip</span></button><div class="face" data-side="A"><p class="side">Side A</p><h4>Speak like an expert</h4><p class="desc">Precise, professional language that shows you know the field.</p><p class="seen"><span>Seen in</span>Stripe’s documentation speaks to developers in their own terms.</p><p class="when"><b>Choose it if</b> your users are professionals in a specialist field, and your personality is authoritative and precise.</p><p class="when"><b>Users feel</b> understood by a peer.</p></div><div class="face" data-side="B" hidden><p class="side">Side B</p><h4>Speak like a friend</h4><p class="desc">Plain, warm words, like a colleague explaining.</p><p class="seen"><span>Seen in</span>Mailchimp’s voice: plain, friendly, never stiff.</p><p class="when"><b>Choose it if</b> your audience is broad or non-expert, and your personality is warm and approachable.</p><p class="when"><b>Users feel</b> at ease and included.</p></div></article><article class="pcard"><button class="flip" type="button" aria-label="Show the other side of card 8: Follow familiar patterns or Do it our own way"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h12l-3-3M17 13H5l3 3"/></svg><span>Flip</span></button><div class="face" data-side="A"><p class="side">Side A</p><h4>Follow familiar patterns</h4><p class="desc">Use conventions people already know, so there’s nothing to learn.</p><p class="seen"><span>Seen in</span>Wikipedia: headings, links and search, nothing to learn.</p><p class="when"><b>Choose it if</b> users juggle many tools or have little time to learn, and your personality is reliable and modest.</p><p class="when"><b>Users feel</b> at home straight away.</p></div><div class="face" data-side="B" hidden><p class="side">Side B</p><h4>Do it our own way</h4><p class="desc">Invent where it serves the user, so the product feels unmistakably yours.</p><p class="seen"><span>Seen in</span>Snapchat opens on the camera, not on a feed like other social apps: taking a photo is the point.</p><p class="when"><b>Choose it if</b> your product does something no one else does, and your personality is inventive and bold.</p><p class="when"><b>Users feel</b> surprised, in a good way.</p></div></article><article class="pcard"><button class="flip" type="button" aria-label="Show the other side of card 9: Exact numbers or Human numbers"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h12l-3-3M17 13H5l3 3"/></svg><span>Flip</span></button><div class="face" data-side="A"><p class="side">Side A</p><h4>Exact numbers</h4><p class="desc">Show precise figures and full detail.</p><p class="seen"><span>Seen in</span>Banking apps show your balance to the cent.</p><p class="when"><b>Choose it if</b> decisions depend on detail (finance, operations), and your personality is rigorous and transparent.</p><p class="when"><b>Users feel</b> certain, trusting the data.</p></div><div class="face" data-side="B" hidden><p class="side">Side B</p><h4>Human numbers</h4><p class="desc">Round and translate numbers into what they mean.</p><p class="seen"><span>Seen in</span>Screen Time: “up 20% from last week”.</p><p class="when"><b>Choose it if</b> users need meaning more than precision, and your personality is approachable and reassuring.</p><p class="when"><b>Users feel</b> they understand at a glance.</p></div></article><article class="pcard"><button class="flip" type="button" aria-label="Show the other side of card 10: Celebrate the wins or Keep it understated"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h12l-3-3M17 13H5l3 3"/></svg><span>Flip</span></button><div class="face" data-side="A"><p class="side">Side A</p><h4>Celebrate the wins</h4><p class="desc">Mark achievements clearly and visibly.</p><p class="seen"><span>Seen in</span>Asana can send a unicorn across the screen when you finish a task.</p><p class="when"><b>Choose it if</b> users keep up long efforts or habits, and your personality is encouraging and joyful.</p><p class="when"><b>Users feel</b> proud and motivated.</p></div><div class="face" data-side="B" hidden><p class="side">Side B</p><h4>Keep it understated</h4><p class="desc">Acknowledge quietly, and let the work speak.</p><p class="seen"><span>Seen in</span>Things: a finished task simply ticks off.</p><p class="when"><b>Choose it if</b> the context is professional and tasks are frequent, and your personality is modest and mature.</p><p class="when"><b>Users feel</b> respected, not distracted.</p></div></article></div></div></dialog><dialog class="modal" id="dlg-prompt" aria-labelledby="dlg-prompt-t"><div class="mhead"><h3 id="dlg-prompt-t">Prompt for your AI tools</h3><button class="close" type="button" aria-label="Close">×</button></div><div class="tool mbody">
+      <p class="intro">Take a photo of your Personality Sheet and give it to your AI tool with this prompt. Then add the user, their need, the moment and your principle cards as context, and judge every result against them.</p>
+      <div class="prompt"><p id="promptText">“Here’s a photo of my Product Personality Sheet. Turn it into a Markdown file I can reuse as context. Keep my words, and don’t add traits or examples I didn’t write.”</p><button class="btn" type="button" id="copyPrompt">Copy prompt</button></div>
+    </div></dialog>
+
+<footer><div class="wrap"><svg class="logo" role="img" aria-label="Otto" width="1000" height="404" viewBox="0 0 1000 404" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_footer)">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M1000 258.177C1000 338.255 935.084 403.171 855.006 403.171C774.929 403.171 710.013 338.255 710.013 258.177C710.013 236.832 714.625 216.564 722.908 198.315H639.787C627.437 198.315 617.425 208.327 617.425 220.676V293.939C617.425 306.289 627.437 316.301 639.787 316.301H693.832V399.625H620.881C601.634 399.625 577.392 391.036 557.948 375.259C538.332 359.342 522.944 335.546 522.944 304.898V230.563C522.944 217.812 530.048 206.166 541.287 200.305C542.033 199.916 542.522 199.156 542.522 198.315H445.164C432.814 198.315 422.802 208.327 422.802 220.676V293.939C422.802 306.289 432.814 316.301 445.164 316.301H494.462V399.625H426.258C407.011 399.625 382.769 391.036 363.325 375.259C343.709 359.342 328.321 335.546 328.321 304.898V230.563C328.321 217.812 335.425 206.166 346.664 200.305C347.41 199.916 347.899 199.156 347.899 198.315H277.101C285.378 216.558 289.987 236.82 289.987 258.158C289.987 338.235 225.072 403.151 144.994 403.151C64.9159 403.151 0 338.235 0 258.158C0 178.08 64.9159 113.164 144.994 113.164C200.848 113.164 249.326 144.746 273.544 191.027V116.033H282.186C324.391 116.033 359.039 63.5976 359.039 7.45374V0H445.698C448.832 29.3024 452.58 69.6844 432.667 93.9301C422.273 106.586 407.806 113.904 391.914 114.656V116.033H479.328C521.516 116.008 551.18 63.5838 551.18 7.45374V0H637.84C640.974 29.3024 644.721 69.6844 624.809 93.9301C614.415 106.586 599.948 113.904 584.056 114.656V116.033H724.082L724.917 194.074C748.578 146.148 797.942 113.183 855.006 113.183C935.084 113.183 1000 178.099 1000 258.177ZM794.988 257.56C794.988 290.702 821.855 317.569 854.998 317.569C888.14 317.569 915.007 290.702 915.007 257.56C915.007 224.417 888.14 197.55 854.998 197.55C821.855 197.55 794.988 224.417 794.988 257.56ZM84.9756 257.54C84.9756 290.683 111.843 317.55 144.985 317.55C178.128 317.55 204.995 290.683 204.995 257.54C204.995 224.398 178.128 197.53 144.985 197.53C111.843 197.53 84.9756 224.398 84.9756 257.54Z" fill="#A0D5F7"/>
+</g>
+<defs>
+<clipPath id="clip0_footer">
+<rect width="1000" height="403.17" fill="white"/>
+</clipPath>
+</defs>
+</svg><span>Otto Creatives · Brussels</span></div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  document.querySelectorAll('.pcard').forEach(function(card){
+    var btn = card.querySelector('.flip'); var faces = card.querySelectorAll('.face');
+    btn.addEventListener('click', function(){ faces.forEach(function(f){ f.hidden = !f.hidden; }); });
+  });
+  var toast = document.getElementById('toast'), tt;
+  function show(m){ toast.textContent = m; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(function(){ toast.classList.remove('show'); }, 1800); }
+  document.getElementById('copyPrompt').addEventListener('click', function(){
+    var text = document.getElementById('promptText').textContent.replace(/^“|”$/g, '');
+    function fallback(){ var r = document.createRange(); r.selectNodeContents(document.getElementById('promptText')); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); show('Selected: press Ctrl+C or Cmd+C'); }
+    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function(){ show('Prompt copied'); }, fallback); else fallback(); } catch(e) { fallback(); }
+  });
+  document.querySelectorAll('[data-open]').forEach(function(b){ b.addEventListener('click', function(){ var d = document.getElementById(b.getAttribute('data-open')); if (d && d.showModal) d.showModal(); }); });
+  document.querySelectorAll('dialog.modal').forEach(function(d){
+    d.querySelector('.close').addEventListener('click', function(){ d.close(); });
+    d.addEventListener('click', function(e){ if (e.target === d) d.close(); });
+  });
+})();
+</script>
+</body>
+</html>
